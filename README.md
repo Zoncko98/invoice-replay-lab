@@ -14,6 +14,22 @@ Read reconcile.mjs as a runnable example. Columns are source, immutable event ID
 
 Two identical A/77 rows of 1200 give one clean row and one replay. Append a valid A/77 of 1250 and all three become conflicts. B/77 stays independent of the event conflict. A separate supplier-key check catches possible double billing across distinct events. The reference function returns one disposition per input position and clean subtotals as BigInt. Preserve original row order for tracing. Resolve invalid, conflict and review rows before using totals. This is a teaching fixture, not a payment system.
 
+## Check an export against independent totals (R4)
+
+Run `node reconcile.mjs --demo` for an eight-row example. Three conflicting versions account for 3650 USD minor units and two review rows account for 2400. That explains all 6050 imported USD units with zero clean USD. Two EUR credit entries total -400 before replay suppression and -200 after. One invalid row counts toward the eight but contributes no amount.
+
+```js
+import { tieOut } from './reconcile.mjs'
+const row = ['A','77','V1','007','invoice','USD','1200']
+const result = tieOut([row, row], {rowCount: 2, raw: {USD: '2400'}})
+console.log(result.currencies.USD.clean) // '1200'
+console.log(result.trace[1]) // row 2, replay, USD, '1200'
+```
+
+Supply independent source controls when available. Count every input row. Sum all structurally valid signed amounts before deduplication by currency, including zero-net currencies. Pass exact decimal integer strings in minor units. A mismatched count, currency set or amount throws. Without controls, `controlsChecked` is false. Trace positions start at one and omit supplier and event identifiers.
+
+Matching totals cannot detect offsetting errors. Inspect invalid, conflicting and review rows even if controls match. The totals are diagnostic only. The receipt verifies the rule lookup independently of this computation.
+
 ## Portable evidence
     npx --no-install knolo receipt verify receipt.json --pack files.v5
     npx --no-install knolo receipt cite receipt.json --pack files.v5
