@@ -2,6 +2,16 @@
 
 A synthetic Knolo V5 pack for agents reviewing spreadsheet imports. The key question is whether two rows describe a repeated import or two independent events that happen to share a supplier reference. Suppress one too early and a late correction can leave a false balance.
 
+## Try the two hidden errors
+
+[Open the synthetic Google Sheet](https://docs.google.com/spreadsheets/d/1oB9jYQfrXSXhorh-i30ukBziL4YQfX789hSSbd3u4QI/edit) and use **File > Make a copy**. Change F12 to 120. The net gap drops to zero, but two rows still differ from their source by $25 each. Set F13 to 200 and F14 to 50 to clear both differences.
+
+Run `node offsets.mjs` for the same pair of errors in integer cents. The comparator requires a unique source line ID for each occurrence, separate from the event ID. It matches lines regardless of order, reports missing and changed records, and measures offsetting amount changes within each currency. A zero net cannot clear individual changes. The spreadsheet illustrates a fixed set of USD rows. The executable examples cover additional cases.
+
+Run `node stress.mjs` for all 1,260 distinct orders of seven rows (two repeated pairs). Each order must hold the three conflicting versions of A/77, count B/77 once, preserve a single EUR credit, and isolate the invalid row. The test checks each row's status as well as the totals.
+
+A second independent [print roller scheduling pack](maintenance/README.md) uses the same local tools. The root test command runs both packs.
+
 ## Reproduce (Node 22 or 24, npm)
     npm ci --ignore-scripts --no-audit --no-fund
     npm test
