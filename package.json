@@ -1,5 +1,10 @@
 {
-  "name":"invoice-replay-lab", "private":true,"license":"Apache-2.0","scripts":{"test":"node reconcile.mjs && node stress.mjs && node offsets.mjs && node test.mjs && cd maintenance && node plan.mjs && node test.mjs"},
+  "name": "invoice-replay-lab",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node reconcile.mjs && node stress.mjs && node offsets.mjs && node test.mjs && node case-evidence.mjs && cd maintenance && node plan.mjs && node test.mjs"
+  },
   "dependencies": {
     "@knolo/box": "^0.1.2",
     "@knolo/cli": "^6.2.11",

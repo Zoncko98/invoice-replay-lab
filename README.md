@@ -51,3 +51,7 @@ SHA-256: a2cda8c3aa1d59134c2b1012de688eadbd3fc0683f949b06fd2ae16d669a4f30
 State root: sha256-e71ad8d67cd27448436e186a257dc92ffec69e715fffd1864906581340ca9226
 
 Apache-2.0. Original synthetic data and AI-assisted implementation for Knolo challenge #294, Lane 3. No client data.
+
+## Case-to-receipt binding (both packs)
+
+Run `node case-evidence.mjs` after dependency installation. The test generates ten real receipts (four rule queries and one empty-result control per pack), verifies and cites them with the published CLI and then checks the caller's fixed expected pack pin, exact query, principal, authorization, object IDs and returned spans. Each of the 40 ordered same-pack wrong-case swaps is rejected even though each source receipt independently verified. Ten cross-pack verifications fail. Two missing, two truncated and two changed-image inputs also fail. The original image bytes and rules are unchanged. This is intentionally a narrow synthetic case contract, not a general semantic evaluator or proof of business correctness. It does not test concurrent MCP requests. Run `npm test` for the prior business-decision regressions as well as these new checks.
